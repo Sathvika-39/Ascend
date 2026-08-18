@@ -1,0 +1,269 @@
+/* ======= Global Variables ======= */
+:root {
+  --bg-light: #f8fafc;
+  --bg-dark: #1a1c2c;
+  --text-light: #0f172a;
+  --text-dark: #f1f5f9;
+  --card-light: #ffffff;
+  --card-dark: #2d3142;
+  --primary: #3b82f6;
+  --primary-dark: #0f172a;
+  --accent: #3b82f6;
+  --muted: #64748b;
+  --hover-bg: #f1f5f9;
+  --hover-dark-bg: #2a2d3e;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+  --transition: 0.3s ease-in-out;
+}
+
+/* ======= Base Styling ======= */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background var(--transition), color var(--transition);
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+section.my-courses {
+  padding: 2rem;
+}
+
+/* ======= Top Bar ======= */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.top-bar h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary);
+  transition: color var(--transition);
+}
+
+[data-theme="dark"] .top-bar h2 {
+  color: var(--accent);
+}
+
+/* ======= Search & Filter Bar ======= */
+.search-filter-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-input,
+.filter-dropdown {
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  outline: none;
+  background-color: #fff;
+  flex: 1;
+  min-width: 200px;
+  transition: background var(--transition), border var(--transition);
+}
+
+.search-input:focus,
+.filter-dropdown:focus {
+  border-color: var(--primary);
+  background-color: var(--hover-bg);
+}
+
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .filter-dropdown {
+  background-color: var(--card-dark);
+  color: #fff;
+  border-color: #444;
+}
+
+[data-theme="dark"] .search-input:focus,
+[data-theme="dark"] .filter-dropdown:focus {
+  background-color: var(--hover-dark-bg);
+}
+
+.create-btn {
+  background-color: var(--primary);
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.create-btn:hover {
+  background-color: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+/* ======= Section Headings ======= */
+.section-heading {
+  font-size: 1.4rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+  position: relative;
+  padding-left: 1.2rem;
+  font-weight: 700;
+}
+
+.section-heading::before {
+  content: '|';
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+  color: var(--primary-dark);
+  transition: color var(--transition);
+  font-size: 1.2rem;
+}
+
+[data-theme="dark"] .section-heading {
+  color: var(--accent);
+}
+
+[data-theme="dark"] .section-heading::before {
+  color: var(--accent);
+}
+
+/* ======= Course Grid ======= */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ======= Course Card ======= */
+.course-card {
+  background-color: var(--card-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .course-card {
+  background-color: var(--card-dark);
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+  background-color: var(--hover-bg);
+}
+
+[data-theme="dark"] .course-card:hover {
+  background-color: var(--hover-dark-bg);
+}
+
+.course-banner {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.course-content {
+  padding: 1rem;
+}
+
+.course-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--primary);
+  transition: color var(--transition);
+}
+
+.course-card:hover .course-title {
+  color: var(--primary-dark);
+}
+
+[data-theme="dark"] .course-title {
+  color: var(--accent);
+}
+
+[data-theme="dark"] .course-card:hover .course-title {
+  color: #60e8ff;
+}
+
+.course-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.course-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.course-details span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.course-updated {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ======= Responsive Enhancements ======= */
+@media (max-width: 768px) {
+  .top-bar,
+  .search-filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .create-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ======= Custom Scrollbar ======= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary);
+  border-radius: 4px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+}
